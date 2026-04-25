@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yellowstone Capital — Strategic Capital &amp; Advisory for Growing Businesses</title>
+  <meta name="description" content="From small business loans to mergers &amp; acquisitions, Yellowstone Capital provides tailored financial solutions to fuel your ambitions." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       Yellowstone Capital — Home
+       Corporate finance aesthetic · navy + gold · serif display type
+       ============================================================ */
+    :root{
+      --navy-950:#081631;
+      --navy-900:#0B1E3F;
+      --navy-800:#122A55;
+      --navy-700:#1A3A72;
+      --gold:#D4A24A;
+      --gold-bright:#E8B55A;
+      --gold-soft:#F5E6C8;
+      --gold-dark:#A87F2E;
+      --cream:#FAF7F1;
+      --cream-2:#F2EEE5;
+      --ink:#0A1128;
+      --muted:#5B6779;
+      --border:#E5E0D3;
+      --white:#ffffff;
+      --shadow-sm:0 2px 8px rgba(10,17,40,.06);
+      --shadow-md:0 14px 38px rgba(10,17,40,.12);
+      --shadow-lg:0 28px 60px rgba(10,17,40,.22);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Inter',system-ui,-apple-system,sans-serif;
+      color:var(--ink);line-height:1.6;background:var(--cream);
+      -webkit-font-smoothing:antialiased;font-size:16px;
+    }
+    h1,h2,h3,h4{
+      font-family:'Playfair Display',Georgia,serif;
+      letter-spacing:-.01em;line-height:1.12;font-weight:800;color:var(--ink);
+    }
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    .container{max-width:1240px;margin:0 auto;padding:0 28px;}
+
+    /* ============================================================
+       HERO — full-viewport video with gold animated chart overlay
+       ============================================================ */
+    .hero{
+      position:relative;min-height:100vh;overflow:hidden;
+      color:var(--white);display:flex;flex-direction:column;
+      background:var(--navy-950);
+    }
+    .hero-media{
+      position:absolute;inset:0;z-index:0;
+    }
+    .hero-media video,
+    .hero-media .poster{
+      position:absolute;inset:0;width:100%;height:100%;
+      object-fit:cover;
+    }
+    .hero-media .poster{
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,.40) 100%),
+        url('https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;z-index:1;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.20) 45%, rgba(0,0,0,.55) 100%),
+        linear-gradient(100deg, rgba(0,0,0,.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(212,162,74,.14) 0%, transparent 55%);
+    }
+
+    /* Animated chart svg overlay */
+    .hero-chart{
+      position:absolute;right:-5%;top:8%;width:62%;height:82%;
+      z-index:2;opacity:.55;pointer-events:none;
+    }
+    .hero-chart svg{width:100%;height:100%;}
+    .hero-chart .grid-line{
+      stroke:rgba(212,162,74,.14);stroke-width:1;stroke-dasharray:3 6;
+    }
+    .hero-chart .chart-path{
+      fill:none;stroke:var(--gold-bright);stroke-width:2.5;
+      stroke-linecap:round;stroke-linejoin:round;
+      filter:drop-shadow(0 0 10px rgba(232,181,90,.55));
+      stroke-dasharray:1800;stroke-dashoffset:1800;
+      animation:drawChart 4.2s ease-out .4s forwards, pulseGlow 3s ease-in-out 5s infinite;
+    }
+    .hero-chart .chart-area{
+      fill:url(#chartGradient);opacity:0;
+      animation:fadeArea 1.2s ease-out 3.8s forwards;
+    }
+    .hero-chart .chart-dot{
+      fill:var(--gold-bright);opacity:0;
+      filter:drop-shadow(0 0 8px rgba(232,181,90,.8));
+      animation:dotPop .5s ease-out forwards;
+    }
+    .hero-chart .chart-dot.d1{animation-delay:1.2s;}
+    .hero-chart .chart-dot.d2{animation-delay:1.8s;}
+    .hero-chart .chart-dot.d3{animation-delay:2.4s;}
+    .hero-chart .chart-dot.d4{animation-delay:3.0s;}
+    .hero-chart .chart-dot.d5{animation-delay:3.6s;}
+    .hero-chart .float-bar{
+      fill:rgba(212,162,74,.35);
+      animation:barRise 1.4s cubic-bezier(.2,.8,.2,1) forwards;
+      transform-origin:bottom;
+      transform:scaleY(0);
+    }
+    .hero-chart .float-bar.b1{animation-delay:.6s;}
+    .hero-chart .float-bar.b2{animation-delay:.75s;}
+    .hero-chart .float-bar.b3{animation-delay:.9s;}
+    .hero-chart .float-bar.b4{animation-delay:1.05s;}
+    .hero-chart .float-bar.b5{animation-delay:1.2s;}
+    .hero-chart .float-bar.b6{animation-delay:1.35s;}
+
+    @keyframes drawChart{to{stroke-dashoffset:0;}}
+    @keyframes fadeArea{to{opacity:.25;}}
+    @keyframes dotPop{
+      0%{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;}
+      70%{opacity:1;transform:scale(1.4);transform-box:fill-box;transform-origin:center;}
+      100%{opacity:1;transform:scale(1);transform-box:fill-box;transform-origin:center;}
+    }
+    @keyframes barRise{to{transform:scaleY(1);}}
+    @keyframes pulseGlow{
+      0%,100%{filter:drop-shadow(0 0 10px rgba(232,181,90,.55));}
+      50%{filter:drop-shadow(0 0 18px rgba(232,181,90,.9));}
+    }
+
+    /* Floating particles */
+    .particles{
+      position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
+    }
+    .particles span{
+      position:absolute;width:4px;height:4px;border-radius:50%;
+      background:var(--gold-bright);
+      box-shadow:0 0 12px rgba(232,181,90,.8);
+      animation:floatUp linear infinite;
+    }
+    .particles span:nth-child(1){left:10%;bottom:-20px;animation-duration:14s;animation-delay:0s;opacity:.6;}
+    .particles span:nth-child(2){left:22%;bottom:-20px;animation-duration:18s;animation-delay:2s;opacity:.5;width:3px;height:3px;}
+    .particles span:nth-child(3){left:35%;bottom:-20px;animation-duration:16s;animation-delay:4s;opacity:.7;}
+    .particles span:nth-child(4){left:48%;bottom:-20px;animation-duration:20s;animation-delay:1s;opacity:.4;width:5px;height:5px;}
+    .particles span:nth-child(5){left:62%;bottom:-20px;animation-duration:15s;animation-delay:6s;opacity:.55;}
+    .particles span:nth-child(6){left:78%;bottom:-20px;animation-duration:19s;animation-delay:3s;opacity:.45;width:3px;height:3px;}
+    .particles span:nth-child(7){left:88%;bottom:-20px;animation-duration:17s;animation-delay:5s;opacity:.65;}
+    @keyframes floatUp{
+      from{transform:translateY(0);}
+      to{transform:translateY(-110vh);}
+    }
+
+    /* --- Header (sits over hero) --- */
+    .site-header{
+      position:absolute;top:0;left:0;right:0;z-index:20;
+      padding:22px 0;
+      background:linear-gradient(180deg, rgba(8,22,49,.55) 0%, rgba(8,22,49,0) 100%);
+    }
+    .site-header .container{
+      display:flex;align-items:center;justify-content:space-between;gap:32px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;color:var(--white);
+      font-family:'Playfair Display',serif;font-weight:800;font-size:1.45rem;
+      letter-spacing:-.01em;
+    }
+    .brand .mark{
+      width:46px;height:46px;border-radius:50%;
+      background:linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      display:grid;place-items:center;
+      color:var(--navy-950);font-weight:900;font-size:1.3rem;
+      font-family:'Playfair Display',serif;
+      box-shadow:0 6px 18px rgba(212,162,74,.45);
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .brand .mark span{display:block;line-height:1;}
+    .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+    .brand-text .name{font-size:1.3rem;letter-spacing:.01em;}
+    .brand-text .sub{
+      font-family:'Inter',sans-serif;font-size:.7rem;font-weight:500;
+      letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright);
+      margin-top:2px;
+    }
+
+    .nav-main{
+      list-style:none;display:flex;gap:4px;align-items:center;
+      font-family:'Inter',sans-serif;
+    }
+    .nav-main a{
+      color:rgba(255,255,255,.88);font-weight:500;font-size:.95rem;
+      padding:10px 16px;border-radius:8px;transition:all .2s;
+    }
+    .nav-main a:hover{color:var(--gold-bright);}
+    .nav-main a.active{color:var(--white);}
+
+    .btn-gold{
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--gold);color:var(--navy-950);
+      padding:13px 26px;border-radius:6px;
+      font-family:'Inter',sans-serif;font-weight:700;font-size:.93rem;
+      transition:all .2s;box-shadow:0 8px 24px rgba(212,162,74,.35);
+      border:1px solid var(--gold);letter-spacing:.01em;
+    }
+    .btn-gold:hover{
+      background:var(--gold-bright);border-color:var(--gold-bright);
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(212,162,74,.5);
+    }
+    .btn-outline{
+      display:inline-flex;align-items:center;gap:10px;
+      background:transparent;color:var(--white);
+      padding:13px 26px;border-radius:6px;
+      font-family:'Inter',sans-serif;font-weight:600;font-size:.93rem;
+      border:1px solid rgba(255,255,255,.35);transition:all .2s;
+    }
+    .btn-outline:hover{
+      background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6);
+    }
+
+    .mobile-toggle{
+      display:none;background:transparent;border:0;color:var(--white);
+      font-size:1.7rem;cursor:pointer;
+    }
+
+    /* --- Hero body --- */
+    .hero-body{
+      position:relative;z-index:5;flex:1;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:150px 0 120px;
+    }
+    .hero-body .container{
+      display:flex;flex-direction:column;align-items:center;gap:26px;
+    }
+    .kicker-gold{
+      font-family:'Inter',sans-serif;font-weight:700;
+      color:var(--gold-bright);letter-spacing:.24em;text-transform:uppercase;
+      font-size:.82rem;
+      display:inline-flex;align-items:center;gap:12px;
+    }
+    .kicker-gold::before,
+    .kicker-gold::after{
+      content:"";display:block;width:28px;height:1px;background:var(--gold-bright);
+    }
+    .hero-title{
+      font-size:clamp(2.4rem, 5.8vw, 5.2rem);
+      color:var(--white);max-width:960px;
+      text-shadow:0 4px 24px rgba(0,0,0,.3);
+    }
+    .hero-title .accent{
+      color:var(--gold-bright);font-style:italic;
+    }
+    .hero-sub{
+      font-family:'Inter',sans-serif;
+      font-size:clamp(1rem, 1.25vw, 1.15rem);font-weight:400;
+      color:rgba(255,255,255,.82);max-width:640px;line-height:1.65;
+    }
+    .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+    .hero-ctas .btn-gold{padding:16px 30px;font-size:.98rem;}
+    .hero-ctas .btn-outline{padding:16px 30px;font-size:.98rem;}
+
+    /* hero bottom strip — trust indicators */
+    .hero-strip{
+      position:relative;z-index:5;
+      border-top:1px solid rgba(255,255,255,.09);
+      background:rgba(8,22,49,.45);backdrop-filter:blur(6px);
+      padding:18px 0;
+    }
+    .hero-strip .container{
+      display:flex;justify-content:space-between;align-items:center;gap:22px;
+      flex-wrap:wrap;
+    }
+    .strip-item{
+      display:flex;align-items:center;gap:10px;
+      font-family:'Inter',sans-serif;font-size:.85rem;color:rgba(255,255,255,.78);
+    }
+    .strip-item .chk{
+      width:22px;height:22px;border-radius:50%;
+      background:rgba(212,162,74,.2);color:var(--gold-bright);
+      display:grid;place-items:center;font-size:.7rem;font-weight:800;
+      border:1px solid rgba(212,162,74,.4);
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    section{padding:110px 0;}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 64px;}
+    .eyebrow{
+      font-family:'Inter',sans-serif;font-weight:700;
+      color:var(--gold-dark);letter-spacing:.22em;text-transform:uppercase;
+      font-size:.78rem;margin-bottom:18px;
+      display:inline-flex;align-items:center;gap:12px;
+    }
+    .eyebrow::before,
+    .eyebrow::after{
+      content:"";display:block;width:22px;height:1px;background:var(--gold-dark);
+    }
+    .section-head h2{
+      font-size:clamp(2rem, 3.8vw, 3rem);margin-bottom:16px;color:var(--navy-900);
+    }
+    .section-head p{color:var(--muted);font-size:1.05rem;max-width:560px;margin:0 auto;}
+
+    /* --- Services grid --- */
+    .services-wrap{background:var(--cream);}
+    .services-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+    }
+    .svc-card{
+      background:var(--white);border-radius:14px;
+      border:1px solid var(--border);
+      overflow:hidden;transition:all .28s;
+      display:flex;flex-direction:column;
+      position:relative;
+    }
+    .svc-card::after{
+      content:"";position:absolute;bottom:0;left:0;right:0;height:3px;
+      background:var(--gold);transform:scaleX(0);transform-origin:left;
+      transition:transform .35s ease;
+    }
+    .svc-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow-md);
+      border-color:rgba(212,162,74,.4);
+    }
+    .svc-card:hover::after{transform:scaleX(1);}
+    .svc-photo{
+      position:relative;height:200px;overflow:hidden;
+      background:linear-gradient(135deg,var(--cream-2),var(--cream));
+    }
+    .svc-photo img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .6s ease;
+    }
+    .svc-card:hover .svc-photo img{transform:scale(1.07);}
+    .svc-photo::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(8,22,49,0) 45%, rgba(8,22,49,.45) 100%);
+    }
+    .svc-icon{display:none;}
+    .svc-body{padding:28px 26px 30px;display:flex;flex-direction:column;flex:1;}
+    .svc-card h3{
+      font-size:1.35rem;margin-bottom:12px;color:var(--navy-900);
+      font-weight:700;
+    }
+    .svc-card p{
+      color:var(--muted);font-size:.96rem;margin-bottom:20px;flex:1;
+      font-family:'Inter',sans-serif;line-height:1.6;
+    }
+    .learn{
+      font-family:'Inter',sans-serif;font-weight:600;color:var(--gold-dark);
+      font-size:.9rem;letter-spacing:.04em;
+      display:inline-flex;align-items:center;gap:8px;
+      transition:gap .2s;
+    }
+    .learn::after{content:"→";font-size:1rem;}
+    .svc-card:hover .learn{gap:12px;color:var(--navy-900);}
+
+    /* --- Stats band (navy) --- */
+    .stats{
+      position:relative;overflow:hidden;
+      background:
+        linear-gradient(135deg, rgba(8,22,49,.96) 0%, rgba(18,42,85,.94) 100%),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      color:var(--white);padding:100px 0;
+    }
+    .stats::before{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(ellipse at 50% 100%, rgba(212,162,74,.14) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .stats .section-head h2{color:var(--white);}
+    .stats .section-head p{color:rgba(255,255,255,.75);}
+    .stats .section-head .eyebrow{color:var(--gold-bright);}
+    .stats .section-head .eyebrow::before,
+    .stats .section-head .eyebrow::after{background:var(--gold-bright);}
+    .stats-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:20px;
+    }
+    .stat{
+      text-align:center;padding:24px 10px;
+      border-left:1px solid rgba(255,255,255,.08);
+    }
+    .stat:first-child{border-left:0;}
+    .stat .num{
+      font-family:'Playfair Display',serif;font-weight:800;
+      font-size:clamp(2.4rem, 4vw, 3.6rem);color:var(--gold-bright);
+      line-height:1;margin-bottom:12px;
+    }
+    .stat .lbl{
+      font-family:'Inter',sans-serif;font-weight:500;font-size:.82rem;
+      color:rgba(255,255,255,.78);letter-spacing:.18em;text-transform:uppercase;
+    }
+
+    /* --- Approach split --- */
+    .approach{background:var(--cream-2);}
+    .approach-grid{
+      display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center;
+    }
+    .approach-visual{
+      aspect-ratio:4/5;border-radius:8px;overflow:hidden;position:relative;
+      background:
+        url('https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      box-shadow:var(--shadow-lg);
+    }
+    .approach-visual .float{
+      position:absolute;bottom:28px;left:28px;right:28px;
+      background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+      border-radius:8px;padding:22px 24px;
+      box-shadow:var(--shadow-md);
+      display:flex;align-items:center;gap:16px;
+    }
+    .approach-visual .float .badge{
+      width:52px;height:52px;border-radius:10px;
+      background:var(--navy-900);color:var(--gold-bright);
+      display:grid;place-items:center;flex-shrink:0;
+    }
+    .approach-visual .float strong{
+      display:block;font-family:'Playfair Display',serif;
+      color:var(--navy-900);font-size:1.1rem;margin-bottom:2px;font-weight:700;
+    }
+    .approach-visual .float span{
+      color:var(--muted);font-size:.85rem;font-family:'Inter',sans-serif;
+    }
+
+    .approach-copy .eyebrow{text-align:left;display:inline-flex;margin-bottom:16px;}
+    .approach-copy h2{
+      font-size:clamp(1.9rem, 3.2vw, 2.6rem);margin-bottom:18px;color:var(--navy-900);
+    }
+    .approach-copy .lead{
+      color:var(--muted);font-size:1.05rem;margin-bottom:28px;
+      font-family:'Inter',sans-serif;
+    }
+    .pillars{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px;}
+    .pillar{display:flex;gap:14px;align-items:flex-start;}
+    .pillar .num{
+      flex-shrink:0;width:40px;height:40px;border-radius:8px;
+      background:var(--navy-900);color:var(--gold-bright);
+      font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;
+      display:grid;place-items:center;
+    }
+    .pillar h4{
+      font-family:'Playfair Display',serif;font-size:1.05rem;
+      color:var(--navy-900);margin-bottom:6px;font-weight:700;
+    }
+    .pillar p{
+      font-family:'Inter',sans-serif;color:var(--muted);font-size:.9rem;line-height:1.55;
+    }
+    .btn-navy{
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--navy-900);color:var(--white);
+      padding:15px 30px;border-radius:6px;
+      font-family:'Inter',sans-serif;font-weight:600;font-size:.93rem;
+      transition:all .2s;letter-spacing:.02em;
+    }
+    .btn-navy:hover{background:var(--navy-800);transform:translateY(-2px);}
+
+    /* --- CTA card section --- */
+    .cta-wrap{
+      background:var(--cream);padding:100px 0;
+    }
+    .cta-card{
+      background:var(--white);border-radius:16px;
+      padding:68px 48px;text-align:center;max-width:880px;margin:0 auto;
+      box-shadow:var(--shadow-md);border:1px solid var(--border);
+      position:relative;overflow:hidden;
+    }
+    .cta-card::before{
+      content:"";position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold-dark));
+    }
+    .cta-card h2{
+      font-size:clamp(1.8rem, 3.2vw, 2.4rem);margin-bottom:14px;color:var(--navy-900);
+    }
+    .cta-card p{
+      color:var(--muted);font-size:1.05rem;margin-bottom:32px;max-width:540px;
+      margin-left:auto;margin-right:auto;font-family:'Inter',sans-serif;
+    }
+    .cta-card .buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+    .cta-card .btn-call{
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--gold);color:var(--navy-950);
+      padding:15px 32px;border-radius:6px;
+      font-family:'Inter',sans-serif;font-weight:700;font-size:.95rem;
+      box-shadow:0 8px 22px rgba(212,162,74,.35);transition:all .2s;
+    }
+    .cta-card .btn-call:hover{background:var(--gold-bright);transform:translateY(-2px);}
+    .cta-card .btn-msg{
+      display:inline-flex;align-items:center;gap:10px;
+      background:transparent;color:var(--navy-900);
+      padding:15px 32px;border-radius:6px;
+      font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;
+      border:1px solid var(--border);transition:all .2s;
+    }
+    .cta-card .btn-msg:hover{border-color:var(--navy-900);background:var(--cream-2);}
+
+    /* --- Footer --- */
+    footer{
+      background:var(--navy-950);color:rgba(255,255,255,.78);
+      padding:80px 0 28px;
+    }
+    .footer-grid{
+      display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:48px;
+      margin-bottom:54px;
+    }
+    footer .brand{color:var(--white);margin-bottom:18px;}
+    footer .brand .mark{
+      width:40px;height:40px;font-size:1.1rem;
+      box-shadow:0 4px 14px rgba(212,162,74,.35);
+    }
+    footer .brand-text .name{font-size:1.15rem;}
+    footer .tag{
+      color:rgba(255,255,255,.6);font-size:.92rem;max-width:320px;margin-bottom:16px;
+      font-family:'Inter',sans-serif;
+    }
+    footer h4{
+      color:var(--gold-bright);font-family:'Inter',sans-serif;
+      font-size:.78rem;text-transform:uppercase;letter-spacing:.2em;
+      margin-bottom:22px;font-weight:700;
+    }
+    footer ul{list-style:none;padding:0;}
+    footer li{
+      padding:6px 0;font-size:.93rem;font-family:'Inter',sans-serif;
+    }
+    footer a{color:rgba(255,255,255,.72);transition:color .2s;}
+    footer a:hover{color:var(--gold-bright);}
+    .footer-contact li{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,.72);}
+    .footer-contact li .ic{
+      color:var(--gold-bright);flex-shrink:0;margin-top:3px;font-size:.88rem;
+    }
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.08);padding-top:26px;
+      display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+      color:rgba(255,255,255,.45);font-size:.85rem;font-family:'Inter',sans-serif;
+    }
+
+    /* --- Responsive --- */
+    @media(max-width:1080px){
+      .nav-main{display:none;}
+      .mobile-toggle{display:block;}
+      .services-grid{grid-template-columns:repeat(2,1fr);}
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .stat{border-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:28px;}
+      .stat:nth-child(-n+2){border-top:0;}
+      .approach-grid{grid-template-columns:1fr;gap:40px;}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+    }
+    @media(max-width:720px){
+      .hero{min-height:auto;}
+      .hero-body{padding:140px 0 90px;}
+      .services-grid{grid-template-columns:1fr;}
+      .pillars{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+      section{padding:80px 0;}
+      .cta-card{padding:52px 28px;}
+      .hero-chart{display:none;}
+      .hero-strip .container{justify-content:center;}
+      .hero-strip .strip-item{font-size:.8rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-media">
+    <div class="poster"></div>
+    <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="../istockphoto-2055981060-640_adpp_is.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <!-- Animated chart SVG overlay -->
+  <div class="hero-chart" aria-hidden="true">
+    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E8B55A" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#E8B55A" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- grid lines -->
+      <line class="grid-line" x1="0" y1="120" x2="800" y2="120"/>
+      <line class="grid-line" x1="0" y1="240" x2="800" y2="240"/>
+      <line class="grid-line" x1="0" y1="360" x2="800" y2="360"/>
+      <line class="grid-line" x1="0" y1="480" x2="800" y2="480"/>
+
+      <!-- background bars -->
+      <rect class="float-bar b1" x="60"  y="400" width="28" height="120"/>
+      <rect class="float-bar b2" x="180" y="340" width="28" height="180"/>
+      <rect class="float-bar b3" x="300" y="380" width="28" height="140"/>
+      <rect class="float-bar b4" x="420" y="290" width="28" height="230"/>
+      <rect class="float-bar b5" x="540" y="230" width="28" height="290"/>
+      <rect class="float-bar b6" x="660" y="160" width="28" height="360"/>
+
+      <!-- area under curve -->
+      <path class="chart-area" d="M 40 460 Q 140 430 200 380 T 360 300 T 520 210 T 720 120 L 720 540 L 40 540 Z"/>
+
+      <!-- main animated line -->
+      <path class="chart-path" d="M 40 460 Q 140 430 200 380 T 360 300 T 520 210 T 720 120"/>
+
+      <!-- data dots -->
+      <circle class="chart-dot d1" cx="200" cy="380" r="7"/>
+      <circle class="chart-dot d2" cx="360" cy="300" r="7"/>
+      <circle class="chart-dot d3" cx="520" cy="210" r="7"/>
+      <circle class="chart-dot d4" cx="640" cy="160" r="8"/>
+      <circle class="chart-dot d5" cx="720" cy="120" r="9"/>
+    </svg>
+  </div>
+
+  <!-- floating particles -->
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="mark"><span>Y</span></span>
+        <span class="brand-text">
+          <span class="name">Yellowstone Capital</span>
+          <span class="sub">Strategic Advisory</span>
+        </span>
+      </a>
+
+      <ul class="nav-main">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="mobile-toggle" aria-label="Open menu">☰</button>
+
+      <a href="#contact" class="btn-gold">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero body -->
+  <div class="hero-body">
+    <div class="container">
+      <span class="kicker-gold">Trusted Financial Partner</span>
+
+      <h1 class="hero-title">
+        Empowering Your<br/>
+        Business <span class="accent">Growth</span>
+      </h1>
+
+      <p class="hero-sub">
+        From small business loans to mergers &amp; acquisitions, we provide tailored financial solutions designed to fuel your ambitions and accelerate sustainable growth.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#services" class="btn-gold">Explore Services →</a>
+        <a href="#contact" class="btn-outline">Schedule Consultation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="hero-strip">
+    <div class="container">
+      <div class="strip-item"><span class="chk">✓</span> SEC-Registered Advisory</div>
+      <div class="strip-item"><span class="chk">✓</span> $2.5B+ Capital Deployed</div>
+      <div class="strip-item"><span class="chk">✓</span> 1,200+ Businesses Served</div>
+      <div class="strip-item"><span class="chk">✓</span> 15+ Years of Experience</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" class="services-wrap">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Our Financial Services</h2>
+      <p>Comprehensive financial solutions crafted to meet the unique needs of every business stage — from seed to scale.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1 Small Business Loan -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=80" alt="Small business storefront" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Small Business Loan</h3>
+          <p>Flexible funding solutions designed to help small businesses thrive, with competitive rates and fast approvals — often within 48 hours.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 2 CSBFL -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80" alt="Financial planning documents" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>CSBFL</h3>
+          <p>Credit Support &amp; Business Finance Lending programs tailored for emerging businesses seeking structured capital and advisory support.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 3 Commercial Loan -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Commercial office building" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 3h12v18H6z"/><path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h.01M15 17h.01"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Commercial Loan</h3>
+          <p>Large-scale commercial lending for established businesses looking to expand operations, acquire assets, or invest in long-term growth.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 4 Line of Credit -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=900&q=80" alt="Credit card and financial planning" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Line of Credit</h3>
+          <p>Revolving credit facilities that give you instant access to capital whenever your business needs it most — pay interest only on what you use.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 5 Equipment Financing -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=900&q=80" alt="Industrial equipment and machinery" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Equipment Financing</h3>
+          <p>Finance essential equipment with structured payment plans, keeping your cash flow healthy and operations running at full capacity.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 6 Mergers & Acquisitions -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80" alt="Business handshake — mergers and acquisitions" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Mergers &amp; Acquisitions</h3>
+          <p>Expert advisory and financing for M&amp;A transactions — from target sourcing and valuation to deal structuring and post-close integration.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 7 Real Estate Financing -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Commercial real estate building" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Real Estate Financing</h3>
+          <p>Commercial real estate loans and investment property financing with flexible terms, competitive rates, and relationship-based underwriting.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 8 Wealth & Advisory -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Business analytics and advisory dashboard" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 14 4-4 4 4 5-5"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Wealth &amp; Advisory</h3>
+          <p>Strategic financial planning and wealth management for founders and executives — aligning personal goals with business success.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+      <!-- 9 Working Capital -->
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80" alt="Financial analysis with calculator and reports" loading="lazy"/>
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+        </div>
+        <div class="svc-body">
+          <h3>Working Capital</h3>
+          <p>Short-term financing to bridge operational gaps, fund inventory, or capitalize on time-sensitive opportunities without disrupting cash flow.</p>
+          <a href="#contact" class="learn">Learn more</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STATS BAND
+     ============================================================ -->
+<section class="stats">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why Businesses Trust Us</span>
+      <h2>A Track Record That Speaks for Itself</h2>
+      <p>Decades of results-driven financial partnerships with businesses of every size and stage.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num">$2.5B+</div>
+        <div class="lbl">Funds Deployed</div>
+      </div>
+      <div class="stat">
+        <div class="num">1,200+</div>
+        <div class="lbl">Businesses Served</div>
+      </div>
+      <div class="stat">
+        <div class="num">98%</div>
+        <div class="lbl">Client Satisfaction</div>
+      </div>
+      <div class="stat">
+        <div class="num">15+</div>
+        <div class="lbl">Years of Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     APPROACH / WHY US
+     ============================================================ -->
+<section id="approach" class="approach">
+  <div class="container approach-grid">
+    <div class="approach-visual">
+      <div class="float">
+        <div class="badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+        </div>
+        <div>
+          <strong>SEC-Registered Since 2009</strong>
+          <span>Fiduciary-standard advisory you can trust.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="approach-copy">
+      <span class="eyebrow">Our Approach</span>
+      <h2>A financial partner, not just a lender.</h2>
+      <p class="lead">We combine institutional-grade capital with the hands-on attention of a boutique firm. Every engagement begins with deeply understanding your business — then we build a bespoke solution around it.</p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="num">01</div>
+          <div>
+            <h4>Tailored Solutions</h4>
+            <p>No cookie-cutter products. Every facility is structured around your specific cash-flow cycle and growth plan.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="num">02</div>
+          <div>
+            <h4>Decisive Execution</h4>
+            <p>Direct access to decision-makers means faster approvals and term sheets in days, not weeks.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="num">03</div>
+          <div>
+            <h4>Long-term Partnership</h4>
+            <p>We measure success in years and decades — over 70% of our clients return for a second engagement.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="num">04</div>
+          <div>
+            <h4>Transparent Pricing</h4>
+            <p>Clear, upfront terms with no hidden fees or surprise amendments. What we quote is what you pay.</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#contact" class="btn-navy">More About Us →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CTA CARD
+     ============================================================ -->
+<section id="contact" class="cta-wrap">
+  <div class="container">
+    <div class="cta-card">
+      <h2>Ready to Grow Your Business?</h2>
+      <p>Let's discuss how our financial solutions can accelerate your business goals. Get in touch for a complimentary strategy consultation.</p>
+      <div class="buttons">
+        <a href="tel:+15551234567" class="btn-call">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Us Today
+        </a>
+        <a href="mailto:info@yellowstonecapital.com" class="btn-msg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          Send a Message
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <span class="mark"><span>Y</span></span>
+          <span class="brand-text">
+            <span class="name">Yellowstone Capital</span>
+            <span class="sub">Strategic Advisory</span>
+          </span>
+        </div>
+        <p class="tag">Delivering tailored financial solutions for businesses of every size since 2009. SEC-registered, fiduciary-standard advisory.</p>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Small Business Loan</a></li>
+          <li><a href="#services">Commercial Loan</a></li>
+          <li><a href="#services">Line of Credit</a></li>
+          <li><a href="#services">Equipment Financing</a></li>
+          <li><a href="#services">Mergers &amp; Acquisitions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#approach">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Insights &amp; Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><span class="ic">✉</span> info@yellowstonecapital.com</li>
+          <li><span class="ic">☏</span> +1 (555) 123-4567</li>
+          <li><span class="ic">⌂</span> 123 Finance Street<br/>New York, NY 10001</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Yellowstone Capital. All rights reserved.</span>
+      <span>SEC-Registered Investment Advisor · Member FINRA/SIPC</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
